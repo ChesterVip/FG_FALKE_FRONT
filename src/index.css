@@ -9,23 +9,56 @@
   
   body {
     font-family: 'Inter', system-ui, sans-serif;
+    @apply text-gray-800 bg-slate-50 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200;
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg shadow-primary-900/10 hover:shadow-xl hover:shadow-primary-900/20 active:scale-95 flex items-center justify-center;
   }
   
   .btn-secondary {
-    @apply bg-secondary-500 hover:bg-secondary-600 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200;
+    @apply bg-secondary-500 hover:bg-secondary-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg shadow-secondary-500/20 hover:shadow-xl hover:shadow-secondary-500/35 active:scale-95 flex items-center justify-center;
+  }
+
+  .btn-outline {
+    @apply border border-white/20 hover:border-white/40 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 active:scale-95 flex items-center justify-center;
+  }
+
+  .btn-outline-dark {
+    @apply border border-primary-200 hover:border-primary-300 text-primary-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300 bg-white hover:bg-primary-50 active:scale-95 flex items-center justify-center;
   }
   
   .section-padding {
-    @apply py-16 px-4 sm:px-6 lg:px-8;
+    @apply py-20 sm:py-28 px-4 sm:px-6 lg:px-8;
   }
   
   .container-max {
     @apply max-w-7xl mx-auto;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/40 rounded-2xl shadow-xl shadow-gray-200/50;
+  }
+
+  .glass-card-dark {
+    @apply bg-primary-900/80 backdrop-blur-lg border border-primary-800/40 rounded-2xl shadow-2xl shadow-black/20;
+  }
+
+  .gradient-text-primary {
+    @apply bg-gradient-to-r from-primary-700 to-primary-900 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-secondary {
+    @apply bg-gradient-to-r from-secondary-400 to-secondary-600 bg-clip-text text-transparent;
+  }
+
+  .card-interactive {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-200/60 hover:border-primary-100 border border-transparent;
   }
 }

@@ -9,165 +9,190 @@ import {
   FileText, 
   MapPin,
   CheckCircle,
-  ArrowRight
+  Phone,
+  Mail
 } from 'lucide-react'
 
 const Services = () => {
   const mainServices = [
     {
-      icon: <Truck className="w-12 h-12" />,
-      title: "Transport międzynarodowy",
-      description: "Przewozy między Polską, Szwajcarią i Niemcami",
+      icon: <Truck className="w-8 h-8" />,
+      title: "Transport Międzynarodowy",
+      description: "Regularny przewóz towarów na kluczowych osiach spedycyjnych Europy Zachodniej.",
       features: [
-        "Transport drogowy międzynarodowy",
-        "Przewóz towarów w całej Europie",
-        "Obsługa tranzytu przez Szwajcarię",
-        "Dokumentacja przewozowa"
+        "Kompleksowy transport drogowy rzeczy",
+        "Obsługa ładunków całopojazdowych (FTL) i drobnicowych (LTL)",
+        "Sprawny tranzyt przez terytorium Szwajcarii",
+        "Pełne wsparcie przy procedurach celnych i dokumentach T1/T2"
       ],
-      color: "from-blue-500 to-blue-600"
+      color: "from-blue-600 to-indigo-600",
+      bgLight: "bg-blue-50/50"
     },
     {
-      icon: <Globe className="w-12 h-12" />,
-      title: "Usługi logistyczne",
-      description: "Kompleksowa obsługa logistyczna i spedycyjna",
+      icon: <Globe className="w-8 h-8" />,
+      title: "Kompleksowa Logistyka",
+      description: "Doradztwo spedycyjne i pełne planowanie łańcucha dostaw dla małych i dużych firm.",
       features: [
-        "Planowanie tras optymalnych",
-        "Zarządzanie łańcuchem dostaw",
-        "Współpraca B2B z firmami spedycyjnymi",
-        "Optymalizacja floty"
+        "Planowanie optymalnych kosztowo tras przewozowych",
+        "Zarządzanie czasem dostaw i logistyka just-in-time",
+        "Partnerska współpraca B2B z brokerami spedycyjnymi",
+        "Pełne audyty operacji transportowych wewnątrz firmy"
       ],
-      color: "from-green-500 to-green-600"
+      color: "from-cyan-500 to-blue-600",
+      bgLight: "bg-cyan-50/50"
     },
     {
-      icon: <Clock className="w-12 h-12" />,
-      title: "Transport ekspresowy",
-      description: "Szybkie i terminowe dostawy",
+      icon: <Clock className="w-8 h-8" />,
+      title: "Transport Ekspresowy",
+      description: "Szybkie, bezpośrednie dostawy ładunków o wysokim priorytecie czasowym.",
       features: [
-        "Dostawy w trybie pilnym",
-        "Transport ekspresowy",
-        "Gwarancja terminowości",
-        "Monitoring przesyłek"
+        "Transport dedykowany (bez doładunków po drodze)",
+        "Gwarancja ekspresowego czasu dostawy na trasie PL ↔ CH",
+        "Monitoring pozycji pojazdu i stały kontakt z kierowcą",
+        "Omijanie zatorów dzięki elastycznemu dysponowaniu trasą"
       ],
-      color: "from-orange-500 to-orange-600"
+      color: "from-amber-500 to-orange-600",
+      bgLight: "bg-amber-50/50"
     },
     {
-      icon: <Thermometer className="w-12 h-12" />,
-      title: "Transport chłodniczy",
-      description: "Przewóz towarów wymagających kontroli temperatury",
+      icon: <Thermometer className="w-8 h-8" />,
+      title: "Transport Chłodniczy",
+      description: "Przewóz ładunków wymagających kontrolowanej temperatury i specjalnych certyfikatów.",
       features: [
-        "Chłodnie i mroźnie",
-        "Kontrola temperatury",
-        "Transport żywności",
-        "Certyfikaty HACCP"
+        "Nowoczesne chłodnie z rejestratorami temperatur",
+        "Transport artykułów spożywczych, rolniczych i chemicznych",
+        "Zgodność z unijnymi normami sanitarnymi i HACCP",
+        "Ciągły podgląd warunków termicznych w trakcie jazdy"
       ],
-      color: "from-cyan-500 to-cyan-600"
+      color: "from-teal-500 to-emerald-600",
+      bgLight: "bg-teal-50/50"
     }
   ]
 
   const additionalServices = [
     {
-      icon: <Shield className="w-8 h-8" />,
-      title: "Kierowcy zawodowi",
-      description: "Wykwalifikowani kierowcy z uprawnieniami CE, tachograf, BPT"
+      icon: <Shield className="w-6 h-6 text-primary-600" />,
+      title: "Kierowcy Zawodowi",
+      description: "Stabilny zespół doświadczonych kierowców z uprawnieniami CE, certyfikatami ADR oraz przeszkoleniem w obsłudze tachografu cyfrowego."
     },
     {
-      icon: <FileText className="w-8 h-8" />,
-      title: "Doradztwo transportowe",
-      description: "Planowanie tras, dokumentacja przewozowa, optymalizacja procesów"
+      icon: <FileText className="w-6 h-6 text-primary-600" />,
+      title: "Doradztwo Licencyjne",
+      description: "Wsparcie prawne przy uzyskiwaniu wypisów z licencji transportowych oraz zgłoszeniach delegowania pracowników (kierowców)."
     },
     {
-      icon: <Users className="w-8 h-8" />,
-      title: "Współpraca B2B",
-      description: "Partnerska współpraca z firmami spedycyjnymi i logistycznymi"
+      icon: <Users className="w-6 h-6 text-primary-600" />,
+      title: "Współpraca Partnerska",
+      description: "Oferujemy stałą współpracę kontraktową dla zewnętrznych spedytorów, gwarantując niezawodność taboru i stałe stawki frachtowe."
     },
     {
-      icon: <MapPin className="w-8 h-8" />,
-      title: "Obsługa transgraniczna",
-      description: "Specjalizacja w transporcie między Polską a Szwajcarią"
+      icon: <MapPin className="w-6 h-6 text-primary-600" />,
+      title: "Obsługa Transgraniczna",
+      description: "Bezproblemowy przejazd przez granice Szwajcarii (odprawy importowe, eksportowe, rozliczanie opłat drogowych LSVA)."
     }
   ]
 
   const advantages = [
-    "Ponad 7 lat doświadczenia w transporcie międzynarodowym (od 2018)",
-    "Znajomość przepisów UE i Szwajcarii",
-    "Współpraca z dużymi firmami logistycznymi",
-    "Nowoczesne narzędzia IT i automatyzacja",
-    "Elastyczne dopasowanie do potrzeb klientów",
-    "Profesjonalna obsługa klienta"
+    "Ponad 7 lat doświadczenia w spedycji i transporcie międzynarodowym (od 2018)",
+    "Pełna zgodność prawna w relacjach z BAG (Niemcy) oraz szwajcarskimi organami kantonalnymi",
+    "Flota wyposażona w zaawansowane nadajniki GPS i systemy telematyczne",
+    "Elastyczność w doborze pojazdów oraz dopasowanie terminów załadunku",
+    "Indywidualny opiekun klienta rozmawiający w języku polskim, niemieckim oraz angielskim"
+  ]
+
+  const processSteps = [
+    {
+      num: "1",
+      title: "Bezpłatna Konsultacja",
+      description: "Omawiamy wymogi ładunku, gabaryty, trasę oraz preferowany czas dostawy."
+    },
+    {
+      num: "2",
+      title: "Wycena & Planowanie",
+      description: "Przygotowujemy przejrzystą ofertę cenową i wyznaczamy optymalny korytarz tras."
+    },
+    {
+      num: "3",
+      title: "Sprawna Realizacja",
+      description: "Kierowca ładuje towar, a nasz system dba o bezproblemową odprawę i bezpieczną dostawę."
+    }
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-50/50 overflow-hidden">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-600 to-primary-800 text-white">
-        <div className="container-max section-padding">
+      <section className="relative bg-gradient-to-br from-primary-900 via-primary-850 to-primary-950 text-white py-24 sm:py-32">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(2,132,199,0.1),transparent_50%)] pointer-events-none"></div>
+        <div className="container-max px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center"
+            className="max-w-3xl mx-auto space-y-6"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Nasze usługi
+            <span className="text-xs font-extrabold text-secondary-300 uppercase tracking-widest bg-white/5 border border-white/10 py-1.5 px-4 rounded-full">Oferta Logistyczna</span>
+            <h1 className="text-4xl md:text-6xl font-extrabold font-display tracking-tight leading-tight">
+              Nasze Usługi
             </h1>
-            <p className="text-xl text-primary-100 max-w-3xl mx-auto">
-              Oferujemy kompleksowe rozwiązania transportowe i logistyczne 
-              dostosowane do potrzeb firm działających na rynku polskim i szwajcarskim.
+            <p className="text-lg md:text-xl text-primary-200/90 leading-relaxed font-light">
+              Świadczymy najwyższej jakości usługi spedycyjne, sprostając wymaganiom najbardziej wymagających przedsiębiorstw.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Main Services */}
-      <section className="section-padding bg-white">
-        <div className="container-max">
+      {/* Main Services Section */}
+      <section className="section-padding bg-white relative">
+        <div className="container-max px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center max-w-3xl mx-auto mb-20"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Główne usługi
+            <span className="text-xs font-extrabold text-secondary-600 uppercase tracking-widest bg-secondary-50 py-1.5 px-4 rounded-full">Co Oferujemy</span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 font-display tracking-tight mt-4">
+              Główne Kierunki Usług
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Nasze kluczowe usługi transportowe i logistyczne
-            </p>
           </motion.div>
 
+          {/* Grid Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {mainServices.map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                className="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden hover:shadow-xl hover:border-slate-200/80 transition-all duration-300 flex flex-col justify-between"
               >
-                <div className={`bg-gradient-to-r ${service.color} p-6 text-white`}>
-                  <div className="flex items-center space-x-4">
-                    <div className="bg-white/20 rounded-lg p-3">
-                      {service.icon}
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold">{service.title}</h3>
-                      <p className="text-white/90">{service.description}</p>
-                    </div>
+                {/* Header Gradient */}
+                <div className={`bg-gradient-to-r ${service.color} p-6 md:p-8 text-white flex justify-between items-center relative overflow-hidden`}>
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+                  <div className="space-y-2 relative z-10">
+                    <h3 className="text-2xl font-bold font-display leading-tight">{service.title}</h3>
+                    <p className="text-primary-100/90 text-sm leading-normal">{service.description}</p>
+                  </div>
+                  <div className="bg-white/20 p-3.5 rounded-2xl text-white shrink-0 shadow-lg shadow-black/5 relative z-10">
+                    {service.icon}
                   </div>
                 </div>
                 
-                <div className="p-6">
-                  <h4 className="font-semibold text-gray-900 mb-4">Obejmuje:</h4>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-center space-x-2">
-                        <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
-                        <span className="text-gray-600">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                {/* Features list */}
+                <div className="p-6 md:p-8 space-y-6 flex-1 flex flex-col justify-between bg-slate-50/30">
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-extrabold uppercase tracking-widest text-slate-400">Zakres realizacji:</h4>
+                    <ul className="space-y-3">
+                      {service.features.map((feature, featureIndex) => (
+                        <li key={featureIndex} className="flex items-start space-x-3 text-slate-650 text-sm leading-relaxed">
+                          <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -175,43 +200,84 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Additional Services */}
-      <section className="section-padding bg-gray-50">
-        <div className="container-max">
+      {/* Timeline Section */}
+      <section className="section-padding bg-slate-50 relative border-y border-slate-100">
+        <div className="container-max px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center max-w-3xl mx-auto mb-20"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Dodatkowe usługi
+            <span className="text-xs font-extrabold text-primary-600 uppercase tracking-widest bg-primary-100/60 py-1.5 px-4 rounded-full">Proste Kroki</span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 font-display tracking-tight mt-4">
+              Jak Pracujemy?
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Komplementarne usługi wspierające główną działalność transportową
+            <p className="text-slate-500 mt-4 leading-relaxed">
+              Zapewniamy przejrzysty i prosty przebieg każdego zlecenia transportowego. Bez zbędnych komplikacji i opóźnień.
             </p>
+          </motion.div>
+
+          {/* Timeline Cards Grid */}
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            {processSteps.map((step, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: idx * 0.15 }}
+                viewport={{ once: true }}
+                className="bg-white p-8 rounded-2xl border border-slate-100 shadow-md relative text-center flex flex-col items-center card-interactive"
+              >
+                {/* Number Circle */}
+                <div className="w-14 h-14 bg-gradient-to-br from-primary-600 to-secondary-500 rounded-full flex items-center justify-center text-white text-xl font-bold font-display shadow-lg shadow-primary-600/20 mb-6 -mt-14 relative z-10">
+                  {step.num}
+                </div>
+                
+                <h3 className="text-xl font-bold font-display text-slate-900 mb-3">{step.title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{step.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Additional Services */}
+      <section className="section-padding bg-white relative">
+        <div className="container-max px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center max-w-3xl mx-auto mb-20"
+          >
+            <span className="text-xs font-extrabold text-secondary-600 uppercase tracking-widest bg-secondary-50 py-1.5 px-4 rounded-full">Usługi Dodatkowe</span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 font-display tracking-tight mt-4">
+              Komplementarne Wsparcie Transportu
+            </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {additionalServices.map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
+                className="bg-slate-50/50 rounded-2xl p-6 border border-slate-100/60 shadow-sm hover:shadow-md transition-all duration-300"
               >
                 <div className="flex items-start space-x-4">
-                  <div className="bg-primary-100 rounded-lg p-3 text-primary-600">
+                  <div className="bg-primary-100 p-3 rounded-xl text-primary-600 shrink-0">
                     {service.icon}
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    <h3 className="text-lg font-bold font-display text-slate-900 mb-2">
                       {service.title}
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-slate-500 text-sm leading-relaxed">
                       {service.description}
                     </p>
                   </div>
@@ -222,148 +288,67 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Advantages Section */}
-      <section className="section-padding bg-white">
-        <div className="container-max">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      {/* Contact CTA Section */}
+      <section className="section-padding bg-slate-900 text-white relative">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(2,132,199,0.12),transparent_70%)] pointer-events-none"></div>
+        <div className="container-max px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            {/* Left Info */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
+              className="lg:col-span-7 space-y-6"
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Dlaczego wybrać FG Falke?
+              <span className="text-xs font-extrabold text-secondary-300 uppercase tracking-widest bg-white/5 border border-white/10 py-1.5 px-4 rounded-full">
+                Szybki Kontakt
+              </span>
+              <h2 className="text-3xl md:text-5xl font-extrabold font-display tracking-tight mt-4">
+                Chcesz Omówić Szczegóły Frachtu?
               </h2>
-              <p className="text-lg text-gray-600 mb-8">
-                Nasze doświadczenie i profesjonalizm gwarantują najwyższą 
-                jakość usług transportowych i logistycznych.
+              <p className="text-lg text-primary-200/90 leading-relaxed font-light">
+                Nasz zespół logistyczny błyskawicznie przeanalizuje parametry Twojego zlecenia. Zadzwoń do nas lub napisz e-mail – chętnie odpowiemy na wszelkie zapytania.
               </p>
-              <div className="space-y-4">
-                {advantages.map((advantage, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="flex items-center space-x-3"
-                  >
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                    <span className="text-gray-700">{advantage}</span>
-                  </motion.div>
+              
+              {/* Checkmarks */}
+              <div className="space-y-3 pt-2">
+                {advantages.slice(0, 3).map((adv, idx) => (
+                  <div key={idx} className="flex items-center space-x-3 text-sm text-primary-200/90">
+                    <CheckCircle className="w-5 h-5 text-secondary-400 shrink-0" />
+                    <span>{adv}</span>
+                  </div>
                 ))}
               </div>
             </motion.div>
 
+            {/* Right Buttons */}
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl p-8 text-white"
+              className="lg:col-span-5"
             >
-              <h3 className="text-2xl font-bold mb-6">
-                Chcesz skorzystać z naszych usług?
-              </h3>
-              <p className="text-primary-100 mb-6">
-                Skontaktuj się z nami, aby omówić szczegóły współpracy 
-                i otrzymać indywidualną ofertę dostosowaną do Twoich potrzeb.
-              </p>
-              <div className="space-y-4">
+              <div className="glass-card-dark p-8 md:p-10 border border-white/5 shadow-2xl space-y-6">
+                <h3 className="text-xl font-bold font-display text-white mb-2">Wybierz formę kontaktu:</h3>
+                
                 <a 
                   href="tel:+41762373301" 
-                  className="btn-secondary w-full inline-flex items-center justify-center"
+                  className="btn-secondary w-full py-4 text-sm font-semibold flex items-center justify-center space-x-3"
                 >
-                  <ArrowRight className="mr-2 w-4 h-4" />
-                  Zadzwoń teraz
+                  <Phone className="w-4 h-4 shrink-0" />
+                  <span>Zadzwoń: +41 76 237 33 01</span>
                 </a>
+                
                 <a 
                   href="mailto:mariusz.sokolowski@fgfalke.eu"
-                  className="bg-white/20 hover:bg-white/30 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 w-full inline-flex items-center justify-center"
+                  className="btn-outline w-full py-4 text-sm font-semibold flex items-center justify-center space-x-3"
                 >
-                  Napisz e-mail
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>E-mail: mariusz.sokolowski@fgfalke.eu</span>
                 </a>
               </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="section-padding bg-gray-50">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Jak pracujemy?
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Proces realizacji zleceń transportowych krok po kroku
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <div className="bg-primary-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">1</span>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                Konsultacja
-              </h3>
-              <p className="text-gray-600">
-                Omawiamy szczegóły zlecenia i dopasowujemy rozwiązania 
-                do Twoich potrzeb.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <div className="bg-primary-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">2</span>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                Planowanie
-              </h3>
-              <p className="text-gray-600">
-                Opracowujemy optymalną trasę i harmonogram, 
-                przygotowujemy dokumentację.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <div className="bg-primary-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">3</span>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                Realizacja
-              </h3>
-              <p className="text-gray-600">
-                Wykonujemy transport zgodnie z ustalonymi 
-                warunkami i terminami.
-              </p>
             </motion.div>
           </div>
         </div>

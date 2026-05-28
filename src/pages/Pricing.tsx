@@ -2,98 +2,105 @@ import { motion } from 'framer-motion'
 import { 
   Check, 
   ArrowRight, 
-  FileText, 
   Truck, 
-  Calculator
+  Calculator,
+  AlertTriangle,
+  Award
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const Pricing = () => {
   const perks = [
-    "Obsługa PL/CH/DE",
-    "Dokumenty dwujęzyczne (PL/DE)",
-    "Wsparcie e‑mail",
-    "Szablony i checklisty",
+    "Kompleksowa obsługa PL / CH / DE",
+    "Dokumentacja dwujęzyczna (polsko-niemiecka)",
+    "Bezpośredni kontakt telefoniczny & e-mail",
+    "Gotowe szablony umów i procedur",
   ]
 
   const tiers = [
     {
       id: "ckz",
-      icon: FileText,
-      title: "CKZ – Udostępnianie pod licencję transportową",
-      subtitle: "Certyfikat Kompetencji Zawodowych na licencję",
+      icon: Award,
+      title: "CKZ – Licencja Transportowa",
+      subtitle: "Udostępnienie Certyfikatu Kompetencji Zawodowych pod licencję",
       price: "od 300 zł",
-      priceNote: "miesięcznie netto na FV - pierwszy pojazd w cenie, każdy kolejny 100 zł",
-      cta: "Zamów CKZ",
+      priceNote: "miesięcznie netto na FV",
+      cta: "Zamów Udostępnienie CKZ",
+      highlight: true,
       features: [
-        "Udostępnienie CKZ pod licencję transportową",
-        "Pierwszy pojazd: 300 zł miesięcznie netto",
-        "Każdy kolejny pojazd: 100 zł miesięcznie netto",
-        "Wymagane dla firm transportowych",
-        "Obowiązkowe również dla busów (transport osób)",
-        "Wsparcie przy składaniu wniosków o licencję",
-        "Aktualizacja dokumentacji zgodnie z przepisami",
+        "Pierwszy pojazd w firmie: 300 zł netto / m-c",
+        "Każdy kolejny pojazd: tylko +100 zł netto / m-c",
+        "Pełne zgłoszenie certyfikatu pod Twoją licencję",
+        "Zgodność z Rozporządzeniem WE 1071/2009",
+        "Obowiązkowe dla busów > 2.5 t oraz ciężarówek",
+        "Darmowa pomoc przy składaniu wniosków do GITD",
+        "Stałe aktualizowanie dokumentów firmy"
       ],
     },
     {
       id: "consulting",
       icon: Truck,
-      title: "Doradztwo transportowe",
-      subtitle: "Prawo, procesy, licencje, compliance",
-      price: "290 zł/h",
-      priceNote: "rozliczenie godzinowe, netto",
-      cta: "Umów konsultację",
+      title: "Doradztwo Transportowe",
+      subtitle: "Procedury, kontrole, audyty, compliance ITD / BAG",
+      price: "290 zł / h",
+      priceNote: "rozliczenie godzinowe netto na FV",
+      cta: "Umów Konsultację",
+      highlight: false,
       features: [
-        "Licencje, wypisy, zgłoszenia (PL/CH/DE)",
-        "Tachografy: polityki, procedury, archiwizacja",
-        "Umowy i regulaminy dla kierowców",
-        "Planowanie tras, koszty, KPI, stawki",
-        "Przygotowanie do kontroli ITD/ BAG / kantonalnych",
+        "Planowanie tras, stawek za kilometr oraz KPI floty",
+        "Weryfikacja umów i regulaminów pracy kierowców",
+        "Audyt procedur tachografowych i archiwizacji",
+        "Przygotowanie firmy do kontroli drogowych i ITD",
+        "Doradztwo w transporcie Szwajcaria ↔ Niemcy"
       ],
     },
     {
       id: "payroll",
       icon: Calculator,
-      title: "Rozliczanie kierowców",
-      subtitle: "Ewidencja czasu pracy, diety, narzuty, raporty",
-      price: "od 119 zł/ kierowca / m‑c",
-      priceNote: "abonament, netto",
-      cta: "Start rozliczeń",
+      title: "Rozliczanie Kierowców",
+      subtitle: "Płace minimalne, diety, ryczałty i ewidencja czasu pracy",
+      price: "od 119 zł",
+      priceNote: "miesięcznie netto za kierowcę",
+      cta: "Rozpocznij Rozliczenia",
+      highlight: false,
       features: [
-        "Import z tachografu / GPS (DDD, CSV)",
-        "Normy PL/DE/CH – doby, nadgodziny, nocki",
-        "Diety zagraniczne, ryczałty, płaca minimalna (MiLoG/CH)",
-        "Raport przejrzystości + plik do księgowości",
-        "Archiwum 24 m-ce, alerty niezgodności",
+        "Pobór i analiza danych z plików DDD tachografu",
+        "Rozliczanie według przepisów PL / DE (MiLoG) / CH",
+        "Generowanie raportów płacowych i diet do księgowości",
+        "Powiadomienia o naruszeniach i błędach czasu pracy",
+        "Archiwizacja danych telemetrycznych przez 24 m-ce"
       ],
     },
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-50/50 overflow-hidden">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-600 to-primary-800 text-white">
-        <div className="container-max section-padding">
+      <section className="relative bg-gradient-to-br from-primary-900 via-primary-850 to-primary-950 text-white py-24 sm:py-32">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(2,132,199,0.15),transparent_60%)] pointer-events-none"></div>
+        <div className="container-max px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center"
+            className="max-w-4xl mx-auto space-y-6"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              CKZ, doradztwo transportowe i rozliczanie kierowców
+            <span className="text-xs font-extrabold text-secondary-300 uppercase tracking-widest bg-white/5 border border-white/10 py-1.5 px-4 rounded-full">Licencjonowanie & Rozliczenia</span>
+            <h1 className="text-4xl md:text-6xl font-extrabold font-display tracking-tight leading-tight">
+              Transparentny Cennik & Usługi CKZ
             </h1>
-            <p className="text-xl text-primary-100 max-w-3xl mx-auto mb-8">
-              Udostępnianie CKZ pod licencję transportową, doradztwo i rozliczanie kierowców. 
-              Działamy w Polsce, Szwajcarii i Niemczech. Transparentne zasady, jasny cennik.
+            <p className="text-lg md:text-xl text-primary-200/90 leading-relaxed font-light">
+              Udostępnianie certyfikatu pod licencje transportowe, optymalizacja kosztów oraz profesjonalne ewidencjonowanie czasu pracy kierowców.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            
+            {/* Badges Flow */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
               {perks.map((p) => (
                 <span
                   key={p}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-sm bg-white/10 backdrop-blur-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold bg-white/5 backdrop-blur-md text-primary-100"
                 >
-                  <Check className="h-4 w-4" /> {p}
+                  <Check className="h-3.5 w-3.5 text-secondary-400" /> {p}
                 </span>
               ))}
             </div>
@@ -101,274 +108,301 @@ const Pricing = () => {
         </div>
       </section>
 
-      {/* What is CKZ */}
-      <section className="section-padding bg-white">
-        <div className="container-max">
-          <div className="grid md:grid-cols-2 gap-8 items-start">
+      {/* CKZ Comprehensive Guide */}
+      <section className="section-padding bg-white relative">
+        <div className="container-max px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            {/* Guide Text */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="space-y-6"
+              className="lg:col-span-7 space-y-6 text-slate-655"
             >
-              <h2 className="text-3xl font-bold text-gray-900">Co to jest CKZ (Certyfikat Kompetencji Zawodowych)?</h2>
+              <span className="text-xs font-extrabold text-primary-600 uppercase tracking-widest bg-primary-50 py-1.5 px-4 rounded-full">Kompendium Wiedzy</span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 font-display tracking-tight mt-4">
+                Czym jest Certyfikat Kompetencji Zawodowych (CKZ)?
+              </h2>
               
-              <p className="text-gray-700 leading-relaxed text-lg">
-                <strong>CKZ – Certyfikat Kompetencji Zawodowych Przewoźnika Drogowego</strong> to dokument potwierdzający posiadanie odpowiedniej wiedzy i kwalifikacji do prowadzenia działalności gospodarczej w zakresie
-                <strong>transportu drogowego rzeczy lub osób</strong>. Jest to obowiązkowy dokument wymagany przez przepisy Unii Europejskiej oraz polską <em>Ustawę o transporcie drogowym</em>.
+              <p className="text-base leading-relaxed text-slate-600">
+                **CKZ – Certyfikat Kompetencji Zawodowych Przewoźnika Drogowego** to urzędowy dokument zaświadczający, że osoba nim dysponująca posiada kwalifikacje oraz specjalistyczną wiedzę niezbędną do prowadzenia przedsiębiorstwa transportowego. Jest to **bezwzględny wymóg prawny** w Unii Europejskiej oraz Polsce.
               </p>
 
-              <h3 className="text-2xl font-semibold text-gray-900">Kiedy wymagany jest CKZ?</h3>
-              <p className="text-gray-700 leading-relaxed">
-                Certyfikat jest wymagany od 2004 roku, natomiast od <strong>21 maja 2022 roku</strong> obowiązek jego posiadania rozszerzono również na firmy wykonujące międzynarodowy transport pojazdami o DMC powyżej 2,5 tony.
+              <h3 className="text-xl font-bold font-display text-slate-900 pt-2">Kiedy i kto musi posiadać CKZ?</h3>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Od **21 maja 2022 roku** obowiązek ten dotyczy również przedsiębiorców wykonujących międzynarodowy zarobkowy transport pojazdami o **DMC powyżej 2,5 tony** (tzw. busy do przewozu towarów).
               </p>
 
-              <ul className="list-disc pl-6 text-gray-700 space-y-2">
-                <li>🚛 <strong>Transport drogowy rzeczy</strong> – pojazdy lub zestawy o DMC powyżej 2,5 t (międzynarodowy) lub powyżej 3,5 t (krajowy),</li>
-                <li>🧍‍♂️ <strong>Transport drogowy osób</strong> – autobusy lub busy mające więcej niż 9 miejsc łącznie z kierowcą.</li>
-              </ul>
+              <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-bold text-sm text-slate-800 uppercase tracking-wider mb-2">🚚 Transport Rzeczy</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Wymagany przy pojazdach / zestawach o DMC &gt; 3.5 t (krajowy) oraz &gt; 2.5 t (międzynarodowy).
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-slate-800 uppercase tracking-wider mb-2">🧍‍♂️ Transport Osób</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Wymagany przy przewozie osób pojazdami konstrukcyjnie przystosowanymi do przewozu więcej niż 9 osób (łącznie z kierowcą).
+                  </p>
+                </div>
+              </div>
 
-              <p className="text-gray-700 leading-relaxed">
-                Certyfikat wydawany jest <strong>osobie fizycznej</strong>, która pełni funkcję <strong>zarządzającego transportem</strong> w przedsiębiorstwie (zgodnie z Rozporządzeniem (WE) nr 1071/2009).
-              </p>
-
-              <h3 className="text-2xl font-semibold text-gray-900">Kto musi posiadać CKZ?</h3>
-              <p className="text-gray-700 leading-relaxed">
-                CKZ musi posiadać każda firma, która ubiega się o:
-              </p>
-              <ul className="list-disc pl-6 text-gray-700 space-y-1">
-                <li>licencję wspólnotową na transport międzynarodowy,</li>
-                <li>zezwolenie na wykonywanie zawodu przewoźnika drogowego,</li>
-                <li>licencję krajową w transporcie drogowym rzeczy lub osób.</li>
-              </ul>
-              <p className="text-gray-700 leading-relaxed">
-                Firmy spedycyjne, które <strong>nie wykonują przewozów własnymi pojazdami</strong>, nie muszą posiadać CKZ.
-              </p>
-
-              <h3 className="text-2xl font-semibold text-gray-900">Bez CKZ nie można:</h3>
-              <ul className="list-disc pl-6 text-gray-700 space-y-1">
-                <li>uzyskać zezwolenia na wykonywanie zawodu przewoźnika drogowego,</li>
-                <li>otrzymać licencji krajowej lub wspólnotowej,</li>
-                <li>prowadzić legalnie działalności transportowej zgodnej z przepisami UE.</li>
+              <h3 className="text-xl font-bold font-display text-slate-900 pt-2">Brak Certyfikatu w Firmie Skutkuje:</h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-600">
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>
+                  Odmową wydania licencji wspólnotowej
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>
+                  Brakiem możliwości dopisania pojazdów
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>
+                  Karami w wysokości do kilkunastu tysięcy złotych
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>
+                  Utratą dobrej reputacji przewoźnika
+                </li>
               </ul>
             </motion.div>
             
+            {/* Co oferujemy Box */}
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="bg-gray-50 rounded-xl p-6 border-2 border-dashed border-gray-300"
+              className="lg:col-span-5"
             >
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Co oferujemy:</h3>
-              
-              <div className="bg-primary-50 rounded-lg p-4 mb-4">
-                <h4 className="font-semibold text-primary-800 mb-2">Cennik CKZ (miesięcznie na FV):</h4>
-                <ul className="text-primary-700 space-y-1">
-                  <li>• <strong>300 zł netto</strong> - pierwszy pojazd w firmie</li>
-                  <li>• <strong>100 zł netto</strong> - każdy kolejny pojazd</li>
+              <div className="bg-slate-50 border border-slate-100 rounded-3xl p-8 shadow-lg relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary-600/5 rounded-full blur-2xl"></div>
+                <h3 className="text-2xl font-bold font-display text-slate-900 mb-6">W ramach udostępnienia CKZ otrzymujesz:</h3>
+                
+                <ul className="space-y-4 text-sm text-slate-600">
+                  <li className="flex items-start space-x-3">
+                    <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Wyznaczenie **certyfikowanego zarządzającego transportem** do zgłoszenia w Biurze ds. Transportu Międzynarodowego (GITD).</span>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Weryfikację dokumentacji i poprawności oświadczeń wymaganych przez polskie i europejskie prawo.</span>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Pomoc w przygotowaniu wniosku o **uzyskanie / rozszerzenie licencji transportowej**.</span>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✓</span>
+                    <span>Stałe wsparcie merytoryczne przy wdrożeniach regulacji czasu pracy oraz taryfikatorów kar.</span>
+                  </li>
                 </ul>
+                
+                <div className="mt-8 bg-primary-50 rounded-2xl p-5 border border-primary-100">
+                  <h4 className="font-bold text-primary-950 text-sm mb-1 leading-tight">Proste Zasady Rozliczeń:</h4>
+                  <p className="text-xs text-primary-850 leading-relaxed">
+                    Opłata abonamentowa pobierana co miesiąc na podstawie przejrzystej faktury VAT. Brak ukrytych kosztów ani długoterminowych zobowiązań.
+                  </p>
+                </div>
               </div>
-
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start space-x-2">
-                  <span className="text-green-500 font-bold">✅</span>
-                  <span>Udostępnienie <strong>osoby z Certyfikatem Kompetencji Zawodowych</strong> pod licencję transportową,</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-green-500 font-bold">✅</span>
-                  <span>Obsługa pojazdów według cennika (pierwszy 300 zł, kolejne 100 zł miesięcznie),</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-green-500 font-bold">✅</span>
-                  <span>Pomoc przy składaniu wniosków o licencje i zezwolenia,</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-green-500 font-bold">✅</span>
-                  <span>Aktualizacja dokumentacji zgodnie z przepisami (UE 1071/2009, 1072/2009, 1073/2009),</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-green-500 font-bold">✅</span>
-                  <span>Wsparcie przy kontrolach ITD, WITD, GITD i innych organów,</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-green-500 font-bold">✅</span>
-                  <span>Dostęp do bazy wiedzy, wzorów dokumentów i procedur transportowych.</span>
-                </li>
-              </ul>
-              
-              <p className="text-gray-700 leading-relaxed mt-6 p-4 bg-white rounded-lg border-l-4 border-primary-500">
-                Dzięki współpracy z FG Falke masz pewność, że Twoja firma spełnia wszystkie wymogi formalne, a proces uzyskania lub utrzymania licencji transportowej przebiega sprawnie i zgodnie z prawem.
-              </p>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="section-padding bg-gray-50">
-        <div className="container-max">
+      {/* Pricing Plans Grid */}
+      <section className="section-padding bg-slate-50 relative border-t border-slate-100">
+        <div className="container-max px-4 sm:px-6 lg:px-8">
+          {/* Header */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center max-w-3xl mx-auto mb-20"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Cennik</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Ceny netto. CKZ: 300 zł miesięcznie za pierwszy pojazd, 100 zł za każdy kolejny. 
-              Możliwość rozliczeń w PLN lub CHF/EUR (kurs NBP/ECB z dnia wystawienia).
+            <span className="text-xs font-extrabold text-secondary-600 uppercase tracking-widest bg-secondary-50 py-1.5 px-4 rounded-full">Plany Taryfowe</span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 font-display tracking-tight mt-4 mb-4">
+              Nasze Ceny Usług
+            </h2>
+            <p className="text-slate-500 leading-relaxed text-lg">
+              Wybierz pakiet optymalny dla Twojej firmy. Oferujemy elastyczne fakturowanie w PLN, CHF lub EUR na życzenie klienta.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {tiers.map((t, index) => (
-              <motion.div
-                key={t.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
-              >
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="bg-primary-100 rounded-lg p-2">
-                      <t.icon className="h-6 w-6 text-primary-600" />
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            {tiers.map((t, index) => {
+              const Icon = t.icon
+              return (
+                <motion.div
+                  key={t.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  className={`bg-white rounded-3xl overflow-hidden shadow-lg border transition-all duration-300 relative flex flex-col justify-between ${
+                    t.highlight 
+                      ? 'border-2 border-accent-gold shadow-2xl scale-100 lg:scale-[1.03] lg:z-10' 
+                      : 'border-slate-100 hover:border-slate-200 hover:shadow-xl'
+                  }`}
+                >
+                  {/* Bestseller Badge */}
+                  {t.highlight && (
+                    <span className="absolute top-5 right-5 text-[10px] font-extrabold uppercase tracking-widest bg-accent-gold text-slate-900 px-3.5 py-1 rounded-full">
+                      Zalecany Pakiet
+                    </span>
+                  )}
+                  
+                  {/* Top content */}
+                  <div className="p-8">
+                    <div className="flex items-center gap-3.5 mb-6">
+                      <div className={`p-3 rounded-2xl shrink-0 ${t.highlight ? 'bg-amber-50 text-accent-gold' : 'bg-primary-50 text-primary-600'}`}>
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Usługa Biznesowa</span>
                     </div>
-                    <span className="uppercase tracking-wide text-xs text-gray-500 font-medium">Pakiet</span>
+                    
+                    <h3 className="text-xl font-extrabold text-slate-900 font-display mb-2">{t.title}</h3>
+                    <p className="text-slate-500 text-xs leading-relaxed mb-6 min-h-[36px]">{t.subtitle}</p>
+                    
+                    {/* Price Block */}
+                    <div className="bg-slate-50/80 rounded-2xl p-5 border border-slate-100 mb-6">
+                      <div className="text-3xl font-extrabold text-slate-900 font-display leading-tight">{t.price}</div>
+                      <div className="text-[11px] font-semibold text-slate-450 uppercase tracking-wide mt-1 leading-snug">{t.priceNote}</div>
+                    </div>
+                    
+                    {/* Features */}
+                    <div className="space-y-4">
+                      <h4 className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">W cenie pakietu:</h4>
+                      <ul className="space-y-3">
+                        {t.features.map((f, fIdx) => (
+                          <li key={fIdx} className="flex gap-2.5 items-start text-xs text-slate-600 leading-normal">
+                            <Check className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                   
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{t.title}</h3>
-                  <p className="text-gray-600 text-sm mb-4">{t.subtitle}</p>
-                  
-                  <div className="mb-6">
-                    <div className="text-3xl font-bold text-gray-900">{t.price}</div>
-                    <div className="text-xs text-gray-500">{t.priceNote}</div>
+                  {/* Action CTA */}
+                  <div className="p-8 bg-slate-50/50 border-t border-slate-100">
+                    <Link 
+                      to="/contact" 
+                      className={`w-full font-bold py-3.5 px-6 rounded-xl transition-all duration-200 active:scale-95 flex items-center justify-center ${
+                        t.highlight 
+                          ? 'bg-accent-gold hover:bg-amber-600 text-slate-900 shadow-md shadow-amber-500/10' 
+                          : 'bg-primary-600 hover:bg-primary-750 text-white shadow-md'
+                      }`}
+                    >
+                      <span>{t.cta}</span>
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Link>
                   </div>
-                  
-                  <ul className="space-y-3 text-gray-700 mb-6">
-                    {t.features.map((f) => (
-                      <li key={f} className="flex gap-2">
-                        <Check className="h-4 w-4 mt-1 shrink-0 text-green-500" />
-                        <span className="text-sm">{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  
-                  <Link to="/contact" className="btn-primary w-full inline-flex items-center justify-center group">
-                    {t.cta}
-                    <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* Add-ons */}
-      <section className="section-padding bg-white">
-        <div className="container-max">
+      {/* Add-ons Section */}
+      <section className="section-padding bg-white relative">
+        <div className="container-max px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="mb-12"
+            className="mb-12 text-center md:text-left"
           >
-            <h3 className="text-2xl font-bold text-gray-900 mb-8">Dodatki i usługi pokrewne</h3>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-gray-50 rounded-xl p-6">
-                <h4 className="text-lg font-semibold text-gray-900 mb-3">Wdrożenie procedur tachografu</h4>
-                <p className="text-gray-700 text-sm mb-3">Polityka użycia, pobory danych, archiwizacja, szkolenie kierowców.</p>
-                <p className="text-sm font-medium text-primary-600">od 890 zł jednorazowo</p>
+            <span className="text-xs font-extrabold text-secondary-600 uppercase tracking-widest bg-secondary-50 py-1.5 px-4 rounded-full">Oferty Komplementarne</span>
+            <h3 className="text-3xl font-extrabold text-slate-900 font-display tracking-tight mt-4 mb-2">Usługi Dodatkowe</h3>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100 flex flex-col justify-between card-interactive">
+              <div>
+                <h4 className="text-lg font-bold font-display text-slate-900 mb-3">Wdrożenie Tachografów</h4>
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">Wzorcowe procedury odczytu, ewidencjonowanie urlopówek, szkolenia kierowców z trybów out i promów.</p>
               </div>
-              
-              <div className="bg-gray-50 rounded-xl p-6">
-                <h4 className="text-lg font-semibold text-gray-900 mb-3">Pakiet flota 10+ kierowców</h4>
-                <p className="text-gray-700 text-sm mb-3">Stała opieka, kwartalne audyty, zniżki na rozliczenia.</p>
-                <p className="text-sm font-medium text-primary-600">‑10% od cennika</p>
+              <p className="text-sm font-bold text-primary-600 mt-2">od 890 zł jednorazowo</p>
+            </div>
+            
+            <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100 flex flex-col justify-between card-interactive">
+              <div>
+                <h4 className="text-lg font-bold font-display text-slate-900 mb-3">Pakiet Flotowy 10+</h4>
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">Stała dedykowana obsługa zarządzającego transportem, kwartalne audyty oraz zniżki na rozliczenia ewidencji.</p>
               </div>
-              
-              <div className="bg-gray-50 rounded-xl p-6">
-                <h4 className="text-lg font-semibold text-gray-900 mb-3">Szkolenie wewnętrzne (online)</h4>
-                <p className="text-gray-700 text-sm mb-3">2–3 h: CKZ w praktyce, kontrola, dokumentacja, najczęstsze błędy.</p>
-                <p className="text-sm font-medium text-primary-600">690 zł / sesja</p>
+              <p className="text-sm font-bold text-primary-600 mt-2">-10% zniżki abonamentowej</p>
+            </div>
+            
+            <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100 flex flex-col justify-between card-interactive">
+              <div>
+                <h4 className="text-lg font-bold font-display text-slate-900 mb-3">Szkolenia Wewnętrzne</h4>
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">2-3 godzinne profesjonalne panele szkoleniowe online na żywo: zasady kontroli ITD / BAG, czas jazdy, taryfikatory.</p>
+              </div>
+              <p className="text-sm font-bold text-primary-600 mt-2">690 zł za sesję / firma</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Disclaimers & Alert Box */}
+      <section className="section-padding bg-slate-50 relative border-t border-slate-100">
+        <div className="container-max px-4 sm:px-6 lg:px-8">
+          <div className="glass-card p-8 border-l-4 border-l-amber-500 bg-white shadow-md">
+            <div className="flex gap-4 items-start">
+              <div className="bg-amber-100 p-2.5 rounded-xl text-amber-600 shrink-0">
+                <AlertTriangle className="w-6 h-6" />
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-xl font-bold font-display text-slate-900">Zastrzeżenia prawne i operacyjne:</h3>
+                <div className="text-xs text-slate-500 space-y-2 leading-relaxed">
+                  <p>
+                    • Wszystkie ceny podane w cennikach mają charakter informacyjny i stanowią ceny netto. Do usług świadczonych na terenie Rzeczypospolitej Polskiej doliczany jest podatek VAT (23%).
+                  </p>
+                  <p>
+                    • Rozliczanie czasu pracy kierowców realizujemy na podstawie przesyłanych plików cyfrowych tachografu (DDD) i odczytów GPS. Klient ponosi pełną odpowiedzialność za terminowość przesyłania plików oraz rzetelność danych kadrowo-płacowych.
+                  </p>
+                  <p>
+                    • Świadczone przez nas usługi doradcze opierają się na aktualnej wykładni przepisów prawa transportowego, nie stanowią jednak porady prawnej w rozumieniu Ustawy o radcach prawnych. W razie skomplikowanych sporów sądowych współpracujemy z wyspecjalizowanymi kancelariami.
+                  </p>
+                </div>
               </div>
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* How we work */}
-      <section className="section-padding bg-gray-50">
-        <div className="container-max">
-          <div className="grid md:grid-cols-2 gap-8 items-start">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Jak pracujemy</h3>
-              <ol className="list-decimal pl-5 space-y-3 text-gray-700">
-                <li>Krótki wywiad i audyt dokumentów (10–20 min)</li>
-                <li>Ustalenie zakresu i harmonogramu</li>
-                <li>Dostarczenie materiałów / konfiguracja narzędzi</li>
-                <li>Przekazanie checklist i raportów + omówienie</li>
-                <li>Wsparcie po wdrożeniu (e‑mail)</li>
-              </ol>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-xl p-6 border-2 border-gray-200"
-            >
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Informacje i zastrzeżenia</h3>
-              <div className="text-gray-700 text-sm space-y-3">
-                <p>
-                  Ceny netto. Do usług w Polsce doliczany jest podatek VAT zgodnie z obowiązującymi przepisami. 
-                  Rozliczenia w CHF/EUR możliwe według kursu NBP/ECB z dnia wystawienia.
-                </p>
-                <p>
-                  Rozliczanie kierowców realizujemy w oparciu o dostarczone pliki DDD/GPS i obowiązujące normy (PL/DE/CH). 
-                  Klient odpowiada za poprawność danych wejściowych i decyzje kadrowo‑płacowe.
-                </p>
-                <p>
-                  Usługi doradcze nie stanowią porady prawnej w rozumieniu przepisów – w razie potrzeby współpracujemy z kancelariami.
-                </p>
-              </div>
-            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-padding bg-primary-600 text-white">
-        <div className="container-max text-center">
+      {/* CTA Bottom Banner */}
+      <section className="section-padding bg-gradient-to-br from-primary-900 to-primary-950 text-white relative">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(2,132,199,0.12),transparent_70%)] pointer-events-none"></div>
+        <div className="container-max px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
+            className="max-w-3xl mx-auto space-y-6"
           >
-            <h3 className="text-3xl font-bold mb-4">Porozmawiajmy o Twojej firmie</h3>
-            <p className="text-xl text-primary-100 mb-8">
-              Skontaktuj się z nami, aby omówić szczegóły współpracy i otrzymać indywidualną ofertę.
+            <h2 className="text-3xl md:text-5xl font-extrabold font-display tracking-tight leading-tight">
+              Potrzebujesz Certyfikatu CKZ?
+            </h2>
+            <p className="text-lg md:text-xl text-primary-200/90 leading-relaxed font-light">
+              Napisz lub zadzwoń do nas, aby omówić zasady udostępnienia i zawnioskować o licencję. Oferujemy ekspresowy czas reakcji.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/contact" className="btn-secondary">
-                Umów 30‑min konsultację
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
+              <Link to="/contact" className="btn-secondary text-sm px-8 py-4 inline-flex items-center justify-center">
+                Darmowa wycena i konsultacja
               </Link>
-              <Link to="/contact" className="bg-white/20 hover:bg-white/30 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200">
-                Poproś o wycenę
-              </Link>
+              <a href="tel:+41762373301" className="btn-outline text-sm px-8 py-4 inline-flex items-center justify-center">
+                Zadzwoń do nas
+              </a>
             </div>
           </motion.div>
         </div>
