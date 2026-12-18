@@ -1,21 +1,24 @@
 [build]
-  command = "sha256sum --check --quiet files.sha256"
-  publish = "dist"
+  command = "sha256sum --check --quiet files.sha256 && mkdir -p public-site && cp -R dist/. public-site/ && mv public-site/_redirects manual-redirects.txt"
+  publish = "public-site"
 
 [[redirects]]
   from = "/about"
   to = "/#o-nas"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/services"
   to = "/#oferta"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/pricing"
   to = "/contact"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/*"
