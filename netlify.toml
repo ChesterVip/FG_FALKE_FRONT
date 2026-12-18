@@ -1,3 +1,23 @@
 [build]
   command = "sha256sum --check --quiet files.sha256"
   publish = "dist"
+
+[[redirects]]
+  from = "/about"
+  to = "/#o-nas"
+  status = 301
+
+[[redirects]]
+  from = "/services"
+  to = "/#oferta"
+  status = 301
+
+[[redirects]]
+  from = "/pricing"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
