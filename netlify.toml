@@ -1,0 +1,3 @@
+[build]
+  command = "sha256sum --check --quiet files.sha256"
+  publish = "dist"
